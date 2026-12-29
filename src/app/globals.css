@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: var(--navy);
+  --color-navy-raised: var(--navy-raised);
+  --color-navy-line: var(--navy-line);
+  --color-on-navy: var(--on-navy);
+  --color-signal: var(--signal);
+  --color-signal-dark: var(--signal-dark);
+  --color-signal-light: var(--signal-light);
+  --color-mist: var(--mist);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --text-display: clamp(2.625rem, 1.45rem + 4.3vw, 5.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2.375rem, 1.6rem + 2.9vw, 4.25rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.03em;
+  --text-heading: clamp(1.625rem, 1.3rem + 1.25vw, 2.375rem);
+  --text-heading--line-height: 1.14;
+  --text-heading--letter-spacing: -0.02em;
+  --text-statement: clamp(1.4375rem, 1.1rem + 1.35vw, 2.25rem);
+  --text-statement--line-height: 1.28;
+  --text-statement--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.55;
+}
+
+:root {
+  --navy: #0a1a38;
+  --navy-raised: #12264b;
+  --navy-line: #2b4270;
+  --on-navy: #c3cfe4;
+  --signal: #1546f0;
+  --signal-dark: #0d34bd;
+  --signal-light: #7fa0ff;
+  --mist: #eff3f8;
+
+  --background: #ffffff;
+  --foreground: #1d2530;
+  --card: #ffffff;
+  --card-foreground: #1d2530;
+  --popover: #ffffff;
+  --popover-foreground: #1d2530;
+  --primary: var(--signal);
+  --primary-foreground: #ffffff;
+  --secondary: var(--mist);
+  --secondary-foreground: var(--navy);
+  --muted: var(--mist);
+  --muted-foreground: #525e70;
+  --accent: var(--mist);
+  --accent-foreground: var(--navy);
+  --destructive: #b3261e;
+  --border: #d4dce7;
+  --input: #8491a5;
+  --ring: var(--signal);
+  --radius: 0.125rem;
+
+  --gutter: clamp(1.25rem, 0.5rem + 3.2vw, 4rem);
+  --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --column-gap: clamp(1rem, 0.5rem + 1.2vw, 2rem);
+  --header: 4.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: calc(var(--header) + 1.5rem);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--navy);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--signal-light);
+  }
+  .on-navy :is(h1, h2, h3, h4) {
+    color: #ffffff;
+  }
+  ::selection {
+    background: var(--signal);
+    color: #ffffff;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Twelve columns. Section content always hangs from the start of column five. */
+@utility axis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section);
+}
+
+@utility text-link {
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Map in the hero. Drawn with CSS so it starts before any script has loaded. */
+@layer components {
+  .route-line {
+    stroke-dasharray: 1;
+    animation: draw-route 1.1s cubic-bezier(0.65, 0, 0.2, 1) both;
+    animation-delay: var(--delay, 0s);
+  }
+  .route-end {
+    animation: place-end 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+    animation-delay: calc(var(--delay, 0s) + 1s);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .map-label {
+    animation: show-label 0.4s linear backwards;
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes place-end {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes show-label {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
